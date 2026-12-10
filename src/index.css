@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --color-primary: #1A7FC1;
+  --color-primary-dark: #08143A;
+  --color-secondary: #08143A;
+  --color-background: #F8FAFC;
+  --color-foreground: #1E293B;
+  --color-accent: #F99D1C;
+  --color-card: #FFFFFF;
+  --color-border: #E2E8F0;
+  
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-none;
+  }
+  body {
+    @apply bg-background text-foreground scroll-smooth overflow-x-hidden font-sans;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/80 shadow-sm;
+  }
+  .glass-dark {
+    @apply bg-secondary/95 backdrop-blur-lg border border-white/10 shadow-2xl;
+  }
+  .glow-text {
+    text-shadow: 0 0 30px rgba(26, 127, 193, 0.2);
+  }
+  .glow-primary {
+    box-shadow: 0 10px 20px -5px rgba(26, 127, 193, 0.4);
+  }
+  .text-gradient {
+    @apply bg-gradient-to-br from-[#1A7FC1] to-[#F99D1C] bg-clip-text text-transparent;
+  }
+  .primary-gradient {
+    @apply bg-gradient-to-br from-[#1A7FC1] to-[#08143A];
+  }
+  .accent-gradient {
+    @apply bg-gradient-to-br from-[#F99D1C] to-[#F37021];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full hover:bg-primary/40 transition-colors;
+}
