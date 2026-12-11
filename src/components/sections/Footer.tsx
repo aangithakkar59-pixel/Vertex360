@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linkedin, Twitter, ArrowUp, Triangle } from 'lucide-react';
+import { ArrowUp, Triangle } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const QUICK_LINKS: { label: string; sectionId: string | null }[] = [
@@ -73,34 +73,21 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex space-x-12">
-            <div className="space-y-4">
-               <h4 className="text-xs font-mono uppercase tracking-[0.3em] text-gray-500 font-bold">Quick Links</h4>
-               <ul className="space-y-2 text-sm text-gray-400">
-                  {QUICK_LINKS.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        to={item.sectionId ? `/#${item.sectionId}` : '/'}
-                        onClick={(e) => handleQuickLinkClick(e, item.sectionId)}
-                        className="hover:text-primary transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-               </ul>
-            </div>
-            <div className="space-y-4">
-               <h4 className="text-xs font-mono uppercase tracking-[0.3em] text-gray-500 font-bold">Social</h4>
-               <div className="flex space-x-4">
-                  <a href="#" className="w-10 h-10 rounded-full border border-white/5 flex items-center justify-center hover:bg-primary/20 hover:border-primary/30 transition-all text-gray-400 hover:text-white">
-                    <Linkedin className="w-4 h-4" />
-                  </a>
-                  <a href="#" className="w-10 h-10 rounded-full border border-white/5 flex items-center justify-center hover:bg-primary/20 hover:border-primary/30 transition-all text-gray-400 hover:text-white">
-                    <Twitter className="w-4 h-4" />
-                  </a>
-               </div>
-            </div>
+          <div className="space-y-4">
+             <h4 className="text-xs font-mono uppercase tracking-[0.3em] text-gray-500 font-bold">Quick Links</h4>
+             <ul className="space-y-2 text-sm text-gray-400">
+                {QUICK_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.sectionId ? `/#${item.sectionId}` : '/'}
+                      onClick={(e) => handleQuickLinkClick(e, item.sectionId)}
+                      className="hover:text-primary transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+             </ul>
           </div>
 
           <div className="flex flex-col items-center md:items-end space-y-4">
