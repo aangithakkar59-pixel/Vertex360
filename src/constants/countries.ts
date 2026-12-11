@@ -22,11 +22,11 @@ export const countries: Country[] = [
     name: 'USA',
     expertise: 'Division 8 - Doors and Hardware & Division 10 - Specialties',
     description: 'Expert-level takeoff and estimation for specialized architectural sectors in the US market.',
-    // Hero: Commercial steel door / building entrance
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=1000',
+    // Hero: Doors, Frames & Hardware showcase
+    image: '/images/usa-doors-hardware.jpg',
     gallery: [
-      // Hollow metal door — commercial corridor steel door
-      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=1000',
+      // Doors, Frames & Hardware overview
+      '/images/usa-doors-hardware.jpg',
       // Wood flush door — warm timber interior door
       'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=1000',
       // Door hardware close-up — lever handle / knob

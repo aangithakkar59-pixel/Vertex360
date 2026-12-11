@@ -126,18 +126,28 @@ export const GlobalPresence: React.FC = () => {
                       
                       <motion.div 
                         whileHover={{ scale: 1.02 }}
-                        className="relative z-10 rounded-[2rem] overflow-hidden border border-white/20 shadow-2xl aspect-[4/3]"
+                        className={`relative z-10 rounded-[2rem] overflow-hidden border border-white/20 shadow-2xl ${
+                          country.id === 'usa' ? 'aspect-video bg-white' : 'aspect-[4/3]'
+                        }`}
                       >
                         <img 
                           src={country.image} 
                           alt={`${country.name} - ${country.expertise}`}
-                          className="w-full h-full object-cover grayscale-[30%] group-hover/visual:grayscale-0 transition-all duration-700"
+                          className={`w-full h-full object-cover transition-all duration-700 ${
+                            country.id === 'usa'
+                              ? ''
+                              : 'grayscale-[30%] group-hover/visual:grayscale-0'
+                          }`}
                         />
                         
                         {/* Overlay Badge */}
-                        <div className="absolute bottom-6 left-6 glass px-5 py-3 rounded-2xl border-white/40 shadow-lg flex items-center gap-3">
-                          <div className="w-3 h-3 rounded-full bg-accent animate-pulse" />
-                          <span className="text-sm font-extrabold text-secondary uppercase tracking-widest">{country.name} Standards</span>
+                        <div
+                          className={`absolute glass px-4 py-2.5 rounded-2xl border-white/40 shadow-lg flex items-center gap-2.5 ${
+                            country.id === 'usa' ? 'top-4 right-4' : 'bottom-6 left-6 px-5 py-3 gap-3'
+                          }`}
+                        >
+                          <div className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" />
+                          <span className="text-xs sm:text-sm font-extrabold text-secondary uppercase tracking-widest">{country.name} Standards</span>
                         </div>
                       </motion.div>
                     </div>
