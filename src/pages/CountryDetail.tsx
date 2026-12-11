@@ -214,17 +214,13 @@ const CountryDetail: React.FC = () => {
                   <motion.div 
                     key={i}
                     whileHover={{ y: -10 }}
-                    className={`relative rounded-[2.5rem] overflow-hidden aspect-[4/3] shadow-xl group ${
-                      img === '/images/usa-doors-hardware.jpg' ? 'bg-white' : ''
-                    }`}
+                    className="relative rounded-[2.5rem] overflow-hidden aspect-[4/3] shadow-xl group"
                   >
                     <img 
                       src={img} 
                       alt={`${country.expertise} ${i + 1}`}
                       referrerPolicy="no-referrer"
-                      className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${
-                        img === '/images/usa-doors-hardware.jpg' ? 'object-contain' : 'object-cover'
-                      }`}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </motion.div>
