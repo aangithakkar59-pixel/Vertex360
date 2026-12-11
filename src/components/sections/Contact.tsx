@@ -5,9 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-// Paste your deployed Google Apps Script Web App URL here (or set VITE_GOOGLE_SHEET_URL)
+// Deployed Google Apps Script Web App URL (overridable via VITE_GOOGLE_SHEET_URL)
 const GOOGLE_SHEET_WEBHOOK_URL =
-  import.meta.env.VITE_GOOGLE_SHEET_URL?.trim() || '';
+  import.meta.env.VITE_GOOGLE_SHEET_URL?.trim() ||
+  'https://script.google.com/macros/s/AKfycbyTA91rqTf9TctPVMJK3-GUSkuNESyE-NH4F_C7ZZLH20jgfK8R1zJ7gcIPzLqSURyNqg/exec';
 
 interface ContactFormState {
   name: string;
@@ -75,7 +76,11 @@ export const Contact: React.FC = () => {
         email: formData.email.trim(),
         project: formData.project.trim(),
         message: formData.message.trim(),
-        submittedAt: new Date().toISOString(),
+        submittedAt: new Date().toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        }),
       });
 
       const response = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
