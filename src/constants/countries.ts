@@ -27,12 +27,10 @@ export const countries: Country[] = [
     gallery: [
       // Doors, Frames & Hardware overview
       '/images/usa-doors-hardware.jpg',
-      // Wood flush door — warm timber interior door
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=1000',
-      // Door hardware close-up — lever handle / knob
-      'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&q=80&w=1000',
-      // Access control / commercial door system
-      'https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&q=80&w=1000'
+      // Commercial flush wood doors and hollow metal frames corridor
+      '/images/usa-commercial-doors.jpg',
+      // Commercial door hardware: Grade 1 lever, hinges, and overhead closer
+      '/images/usa-door-hardware.jpg'
     ],
     detailedSpecs: [
       {
@@ -73,9 +71,7 @@ export const countries: Country[] = [
       // Custom kitchen cabinetry — residential joinery
       'https://images.unsplash.com/photo-1556909172-54557c7e4fb7?auto=format&fit=crop&q=80&w=1000',
       // Timber wall panelling interior
-      'https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&q=80&w=1000',
-      // Bathroom vanity with stone benchtop
-      'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=1000'
+      'https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&q=80&w=1000'
     ],
     detailedSpecs: [
       {
@@ -114,9 +110,7 @@ export const countries: Country[] = [
       // Decorative veneer panelling / high-end woodwork detail
       'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&q=80&w=1000',
       // Bespoke luxury fitted wardrobe / lacquered furniture
-      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1000',
-      // High-end hospitality lounge / lobby furniture arrangement
-      'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=1000'
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1000'
     ],
     detailedSpecs: [
       {
@@ -152,12 +146,10 @@ export const countries: Country[] = [
     gallery: [
       // Pressed steel / commercial building door entrance
       'https://images.unsplash.com/photo-1509660933844-6910e12765a0?auto=format&fit=crop&q=80&w=1000',
-      // Architectural LEED wood door — timber entry
-      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=1000',
-      // High-security lockset hardware detail
-      'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&q=80&w=1000',
-      // Aluminum glazed entrance system / commercial entry
-      'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&q=80&w=1000'
+      // Architectural LEED wood doors & hollow metal frames
+      '/images/usa-commercial-doors.jpg',
+      // High-security lockset & door closer hardware detail
+      '/images/usa-door-hardware.jpg'
     ],
     detailedSpecs: [
       {
@@ -191,13 +183,11 @@ export const countries: Country[] = [
     // Hero: Classic architectural door with heritage ironmongery
     image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&q=80&w=1000',
     gallery: [
-      // Pre-assembled timber fire-rated door set
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=1000',
-      // Architectural lever handle ironmongery on timber door
-      'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&q=80&w=1000',
-      // Hospital / high-traffic commercial door with vision panel
-      'https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&q=80&w=1000',
-      // Floor spring / overhead door closer hardware
+      // Pre-assembled timber fire-rated door sets
+      '/images/usa-commercial-doors.jpg',
+      // Architectural lever handle & closer ironmongery
+      '/images/usa-door-hardware.jpg',
+      // Commercial entrance & door assembly
       'https://images.unsplash.com/photo-1509660933844-6910e12765a0?auto=format&fit=crop&q=80&w=1000'
     ],
     detailedSpecs: [
