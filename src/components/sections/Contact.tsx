@@ -10,6 +10,11 @@ const GOOGLE_SHEET_WEBHOOK_URL =
   import.meta.env.VITE_GOOGLE_SHEET_URL?.trim() ||
   'https://script.google.com/macros/s/AKfycbyTA91rqTf9TctPVMJK3-GUSkuNESyE-NH4F_C7ZZLH20jgfK8R1zJ7gcIPzLqSURyNqg/exec';
 
+const CONTACT_EMAIL = 'info@vertex360.in';
+const EMAIL_SUBJECT = 'Project Estimation Inquiry - Vertex360';
+const MAILTO_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(EMAIL_SUBJECT)}`;
+const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(EMAIL_SUBJECT)}`;
+
 interface ContactFormState {
   name: string;
   email: string;
@@ -38,6 +43,14 @@ export const Contact: React.FC = () => {
     if (status !== 'idle') {
       setStatus('idle');
       setErrorMsg('');
+    }
+  };
+
+  const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!isMobile) {
+      e.preventDefault();
+      window.open(GMAIL_COMPOSE_URL, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -121,7 +134,8 @@ export const Contact: React.FC = () => {
 
               <div className="space-y-8">
                 <a
-                  href="mailto:info@vertex360.in?subject=Project%20Estimation%20Inquiry%20-%20Vertex360"
+                  href={MAILTO_URL}
+                  onClick={handleEmailClick}
                   className="inline-flex items-center space-x-4 p-3 -m-3 rounded-2xl hover:bg-white/5 transition-colors group"
                 >
                   <div className="w-12 h-12 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
