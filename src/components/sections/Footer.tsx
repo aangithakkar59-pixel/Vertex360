@@ -1,9 +1,58 @@
 import React from 'react';
-import { Mail, Linkedin, Twitter, ArrowUp, Triangle } from 'lucide-react';
+import { Linkedin, Twitter, ArrowUp, Triangle } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+const QUICK_LINKS: { label: string; sectionId: string | null }[] = [
+  { label: 'Home', sectionId: null },
+  { label: 'Services', sectionId: 'services' },
+  { label: 'Presence', sectionId: 'presence' },
+  { label: 'About', sectionId: 'about' },
+  { label: 'Contact', sectionId: 'contact' },
+];
 
 export const Footer: React.FC = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === '/';
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLogoClick = () => {
+    if (isHomePage) {
+      scrollToTop();
+    } else {
+      navigate('/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleQuickLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string | null
+  ) => {
+    e.preventDefault();
+
+    if (isHomePage) {
+      if (!sectionId) {
+        scrollToTop();
+        window.history.replaceState(null, '', '/');
+        return;
+      }
+
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        window.history.replaceState(null, '', `/#${sectionId}`);
+      }
+      return;
+    }
+
+    navigate(sectionId ? `/#${sectionId}` : '/');
+    if (!sectionId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -11,7 +60,7 @@ export const Footer: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0 text-center md:text-left">
           <div className="space-y-4">
-            <div className="flex items-center space-x-3 group justify-center md:justify-start cursor-pointer" onClick={scrollToTop}>
+            <div className="flex items-center space-x-3 group justify-center md:justify-start cursor-pointer" onClick={handleLogoClick}>
               <div className="w-8 h-8 primary-gradient rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300 shadow-lg grayscale group-hover:grayscale-0">
                 <Triangle className="w-5 h-5 text-white fill-white/20" />
               </div>
@@ -28,11 +77,17 @@ export const Footer: React.FC = () => {
             <div className="space-y-4">
                <h4 className="text-xs font-mono uppercase tracking-[0.3em] text-gray-500 font-bold">Quick Links</h4>
                <ul className="space-y-2 text-sm text-gray-400">
-                  <li><a href="#home" className="hover:text-primary transition-colors">Home</a></li>
-                  <li><a href="#services" className="hover:text-primary transition-colors">Services</a></li>
-                  <li><a href="#presence" className="hover:text-primary transition-colors">Presence</a></li>
-                  <li><a href="#about" className="hover:text-primary transition-colors">About</a></li>
-                  <li><a href="#contact" className="hover:text-primary transition-colors">Contact</a></li>
+                  {QUICK_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        to={item.sectionId ? `/#${item.sectionId}` : '/'}
+                        onClick={(e) => handleQuickLinkClick(e, item.sectionId)}
+                        className="hover:text-primary transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
                </ul>
             </div>
             <div className="space-y-4">
