@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Mail, Send, CheckCircle2, AlertCircle, Loader2, Copy, Check } from 'lucide-react';
+import { Mail, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -29,7 +29,6 @@ export const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -39,18 +38,6 @@ export const Contact: React.FC = () => {
     if (status !== 'idle') {
       setStatus('idle');
       setErrorMsg('');
-    }
-  };
-
-  const handleCopyEmail = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    try {
-      await navigator.clipboard.writeText('info@vertex360.in');
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      // Fallback ignored if clipboard access is blocked
     }
   };
 
@@ -133,36 +120,20 @@ export const Contact: React.FC = () => {
               </p>
 
               <div className="space-y-8">
-                <div className="flex items-center justify-between gap-4 p-3 -m-3 rounded-2xl hover:bg-white/5 transition-colors group">
-                  <a
-                    href="mailto:info@vertex360.in?subject=Project%20Estimation%20Inquiry%20-%20Vertex360"
-                    className="flex items-center space-x-4 flex-1 min-w-0"
-                  >
-                    <div className="w-12 h-12 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <Mail className="w-6 h-6 text-primary" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-mono uppercase tracking-widest text-gray-500">Email Us</p>
-                      <span className="text-xl font-bold text-white group-hover:text-primary transition-colors block truncate">
-                        info@vertex360.in
-                      </span>
-                    </div>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    title="Copy email address"
-                    aria-label="Copy info@vertex360.in"
-                    className="p-2.5 rounded-xl bg-white/5 hover:bg-primary/20 text-gray-400 hover:text-white transition-colors shrink-0"
-                  >
-                    {copiedEmail ? (
-                      <Check className="w-4 h-4 text-emerald-400" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
+                <a
+                  href="mailto:info@vertex360.in?subject=Project%20Estimation%20Inquiry%20-%20Vertex360"
+                  className="inline-flex items-center space-x-4 p-3 -m-3 rounded-2xl hover:bg-white/5 transition-colors group"
+                >
+                  <div className="w-12 h-12 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Mail className="w-6 h-6 text-primary" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-mono uppercase tracking-widest text-gray-500">Email Us</p>
+                    <span className="text-xl font-bold text-white group-hover:text-primary transition-colors block">
+                      info@vertex360.in
+                    </span>
+                  </div>
+                </a>
               </div>
               
 
