@@ -144,12 +144,12 @@ export const countries: Country[] = [
     // Hero: Architectural wood door in a commercial building
     image: 'https://images.unsplash.com/photo-1509660933844-6910e12765a0?auto=format&fit=crop&q=80&w=1000',
     gallery: [
-      // Pressed steel / commercial building door entrance
-      'https://images.unsplash.com/photo-1509660933844-6910e12765a0?auto=format&fit=crop&q=80&w=1000',
-      // Architectural LEED wood doors & hollow metal frames
-      '/images/usa-commercial-doors.jpg',
-      // High-security lockset & door closer hardware detail
-      '/images/usa-door-hardware.jpg'
+      // Commercial double hollow metal fire exit doors with panic bars
+      '/images/canada-fire-doors.jpg',
+      // Commercial door hardware, exit device, closer & architectural blueprint
+      '/images/canada-door-hardware.jpg',
+      // Knock-down galvanneal steel door frame technical specification diagram
+      '/images/canada-steel-frame-diagram.png'
     ],
     detailedSpecs: [
       {

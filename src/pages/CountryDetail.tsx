@@ -215,7 +215,7 @@ const CountryDetail: React.FC = () => {
                     key={i}
                     whileHover={{ y: -10 }}
                     className={`relative rounded-[2.5rem] overflow-hidden aspect-[4/3] shadow-xl group ${
-                      img === '/images/uae-steel-frame-diagram.png' ? 'bg-white p-2' : ''
+                      img === '/images/canada-steel-frame-diagram.png' ? 'bg-white p-2' : ''
                     }`}
                   >
                     <img 
@@ -223,7 +223,7 @@ const CountryDetail: React.FC = () => {
                       alt={`${country.expertise} ${i + 1}`}
                       referrerPolicy="no-referrer"
                       className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${
-                        img === '/images/uae-steel-frame-diagram.png'
+                        img === '/images/canada-steel-frame-diagram.png'
                           ? 'object-contain'
                           : 'object-cover'
                       } ${
