@@ -105,12 +105,12 @@ export const countries: Country[] = [
     // Hero: UAE Joinery Projects showcase
     image: '/images/uae-joinery-cover.jpg',
     gallery: [
-      // Commercial double hollow metal fire exit doors with panic bars
-      '/images/uae-fire-doors.jpg',
-      // Commercial door hardware, exit device, closer & architectural blueprint
-      '/images/uae-door-hardware.jpg',
-      // Knock-down galvanneal steel door frame technical specification diagram
-      '/images/uae-steel-frame-diagram.png'
+      // Bespoke timber wardrobe & fluted wall joinery
+      '/images/australia-joinery-wardrobe.jpg',
+      // Commercial retail display cabinetry & stone island counter joinery
+      '/images/australia-joinery-retail.jpg',
+      // Custom timber bathroom vanity & shaving cabinet joinery
+      '/images/australia-joinery-vanity.jpg'
     ],
     detailedSpecs: [
       {
