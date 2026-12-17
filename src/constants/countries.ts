@@ -141,8 +141,8 @@ export const countries: Country[] = [
     name: 'Canada',
     expertise: 'Doors and Hardware',
     description: 'Reliable estimation for door systems and hardware specifications across Canadian provinces.',
-    // Hero: Architectural wood door in a commercial building
-    image: 'https://images.unsplash.com/photo-1509660933844-6910e12765a0?auto=format&fit=crop&q=80&w=1000',
+    // Hero: Doors, Frames & Hardware showcase
+    image: '/images/usa-doors-hardware.jpg',
     gallery: [
       // Commercial double hollow metal fire exit doors with panic bars
       '/images/canada-fire-doors.jpg',

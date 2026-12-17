@@ -17,12 +17,15 @@ const DEFAULT_VISUAL_CONFIG: CardVisualConfig = {
   badgeClass: 'bottom-6 left-6 px-5 py-3 gap-3',
 };
 
+const DOORS_FRAMES_HARDWARE_VISUAL: CardVisualConfig = {
+  frameClass: 'aspect-video bg-white',
+  imgClass: 'object-cover',
+  badgeClass: 'top-4 right-4 px-4 py-2.5 gap-2.5',
+};
+
 const CARD_VISUAL_CONFIG: Record<string, CardVisualConfig> = {
-  usa: {
-    frameClass: 'aspect-video bg-white',
-    imgClass: 'object-cover',
-    badgeClass: 'top-4 right-4 px-4 py-2.5 gap-2.5',
-  },
+  usa: DOORS_FRAMES_HARDWARE_VISUAL,
+  canada: DOORS_FRAMES_HARDWARE_VISUAL,
   australia: {
     frameClass: 'aspect-[3/2] bg-white',
     imgClass: 'object-contain',
