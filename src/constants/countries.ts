@@ -63,8 +63,8 @@ export const countries: Country[] = [
     name: 'Australia',
     expertise: 'Joinery',
     description: 'Precise joinery estimation and material analysis for residential and commercial Australian projects.',
-    // Hero: Modern commercial joinery / reception counter
-    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&q=80&w=1000',
+    // Hero: Joinery Items showcase
+    image: '/images/australia-joinery-cover.jpg',
     gallery: [
       // Bespoke timber wardrobe & fluted wall joinery
       '/images/australia-joinery-wardrobe.jpg',

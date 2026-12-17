@@ -127,23 +127,33 @@ export const GlobalPresence: React.FC = () => {
                       <motion.div 
                         whileHover={{ scale: 1.02 }}
                         className={`relative z-10 rounded-[2rem] overflow-hidden border border-white/20 shadow-2xl ${
-                          country.id === 'usa' ? 'aspect-video bg-white' : 'aspect-[4/3]'
+                          country.id === 'usa'
+                            ? 'aspect-video bg-white'
+                            : country.id === 'australia'
+                              ? 'aspect-[3/2] bg-white'
+                              : 'aspect-[4/3]'
                         }`}
                       >
                         <img 
                           src={country.image} 
                           alt={`${country.name} - ${country.expertise}`}
-                          className={`w-full h-full object-cover transition-all duration-700 ${
-                            country.id === 'usa'
-                              ? ''
-                              : 'grayscale-[30%] group-hover/visual:grayscale-0'
+                          className={`w-full h-full transition-all duration-700 ${
+                            country.id === 'australia'
+                              ? 'object-contain'
+                              : country.id === 'usa'
+                                ? 'object-cover'
+                                : 'object-cover grayscale-[30%] group-hover/visual:grayscale-0'
                           }`}
                         />
                         
                         {/* Overlay Badge */}
                         <div
-                          className={`absolute glass px-4 py-2.5 rounded-2xl border-white/40 shadow-lg flex items-center gap-2.5 ${
-                            country.id === 'usa' ? 'top-4 right-4' : 'bottom-6 left-6 px-5 py-3 gap-3'
+                          className={`absolute glass rounded-2xl border-white/40 shadow-lg flex items-center ${
+                            country.id === 'usa'
+                              ? 'top-4 right-4 px-4 py-2.5 gap-2.5'
+                              : country.id === 'australia'
+                                ? 'bottom-3 left-3 px-3.5 py-2 gap-2'
+                                : 'bottom-6 left-6 px-5 py-3 gap-3'
                           }`}
                         >
                           <div className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" />
