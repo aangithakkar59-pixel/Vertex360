@@ -105,12 +105,12 @@ export const countries: Country[] = [
     // Hero: Luxury hotel room with bespoke joinery and furniture
     image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=1000',
     gallery: [
-      // Luxury hotel room fit-out — bespoke headboard, wardrobe, joinery
-      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=1000',
-      // Decorative veneer panelling / high-end woodwork detail
-      'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&q=80&w=1000',
-      // Bespoke luxury fitted wardrobe / lacquered furniture
-      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1000'
+      // Commercial double hollow metal fire exit doors with panic bars
+      '/images/uae-fire-doors.jpg',
+      // Commercial door hardware, exit device, closer & architectural blueprint
+      '/images/uae-door-hardware.jpg',
+      // Knock-down galvanneal steel door frame technical specification diagram
+      '/images/uae-steel-frame-diagram.png'
     ],
     detailedSpecs: [
       {
