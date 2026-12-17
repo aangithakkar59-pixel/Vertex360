@@ -27,8 +27,8 @@ export const countries: Country[] = [
     gallery: [
       // Architectural flush wood door & frame
       '/images/usa-wood-door.jpg',
-      // Commercial flush wood doors and hollow metal frames corridor
-      '/images/usa-commercial-doors.jpg',
+      // Metal, timber & painted architectural door frames
+      '/images/usa-door-frames.jpg',
       // Commercial door hardware: Grade 1 lever, hinges, and overhead closer
       '/images/usa-door-hardware.jpg'
     ],
