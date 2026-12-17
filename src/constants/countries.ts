@@ -25,8 +25,8 @@ export const countries: Country[] = [
     // Hero: Doors, Frames & Hardware showcase
     image: '/images/usa-doors-hardware.jpg',
     gallery: [
-      // Hollow metal fire doors & anodized aluminum glazed entrance
-      '/images/usa-hollow-metal-doors.jpg',
+      // Architectural flush wood door & frame
+      '/images/usa-wood-door.jpg',
       // Commercial flush wood doors and hollow metal frames corridor
       '/images/usa-commercial-doors.jpg',
       // Commercial door hardware: Grade 1 lever, hinges, and overhead closer

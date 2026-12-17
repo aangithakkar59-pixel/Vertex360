@@ -220,7 +220,9 @@ const CountryDetail: React.FC = () => {
                       src={img} 
                       alt={`${country.expertise} ${i + 1}`}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                        img === '/images/usa-wood-door.jpg' ? 'object-[center_30%]' : ''
+                      }`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </motion.div>
