@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Splash } from './components/Splash';
 import { TechnicalBackground } from './components/TechnicalBackground';
 import Home from './pages/Home';
@@ -33,6 +33,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/region/:id" element={<CountryDetail />} />
               <Route path="/free-samples" element={<FreeSamples />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
         )}
