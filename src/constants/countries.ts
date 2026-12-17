@@ -180,8 +180,8 @@ export const countries: Country[] = [
     name: 'UK',
     expertise: 'Doors and Ironmongery',
     description: 'Specialized ironmongery and door set scheduling for complex UK construction standards.',
-    // Hero: Classic architectural door with heritage ironmongery
-    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&q=80&w=1000',
+    // Hero: UK Doors & Architectural Ironmongery showcase
+    image: '/images/uk-doors-ironmongery.jpg',
     gallery: [
       // Pre-assembled timber fire-rated door sets
       '/images/usa-commercial-doors.jpg',

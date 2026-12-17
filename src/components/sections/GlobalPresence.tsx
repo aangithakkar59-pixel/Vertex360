@@ -33,6 +33,11 @@ const CARD_VISUAL_CONFIG: Record<string, CardVisualConfig> = {
     imgClass: 'object-contain',
     badgeClass: 'top-3 right-3 px-3.5 py-2 gap-2',
   },
+  uk: {
+    frameClass: 'aspect-video bg-white',
+    imgClass: 'object-cover',
+    badgeClass: 'bottom-3 left-3 px-3.5 py-2 gap-2',
+  },
 };
 
 const CountryFlag: React.FC<{ countryId: string; className?: string }> = ({
