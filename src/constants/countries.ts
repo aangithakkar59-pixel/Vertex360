@@ -68,10 +68,10 @@ export const countries: Country[] = [
     gallery: [
       // Bespoke timber wardrobe & fluted wall joinery
       '/images/australia-joinery-wardrobe.jpg',
-      // Custom kitchen cabinetry — residential joinery
-      'https://images.unsplash.com/photo-1556909172-54557c7e4fb7?auto=format&fit=crop&q=80&w=1000',
-      // Timber wall panelling interior
-      'https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&q=80&w=1000'
+      // Commercial retail display cabinetry & stone island counter joinery
+      '/images/australia-joinery-retail.jpg',
+      // Custom timber bathroom vanity & shaving cabinet joinery
+      '/images/australia-joinery-vanity.jpg'
     ],
     detailedSpecs: [
       {
