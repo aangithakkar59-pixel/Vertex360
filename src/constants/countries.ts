@@ -66,8 +66,8 @@ export const countries: Country[] = [
     // Hero: Modern commercial joinery / reception counter
     image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&q=80&w=1000',
     gallery: [
-      // Commercial reception counter joinery
-      'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&q=80&w=1000',
+      // Bespoke timber wardrobe & fluted wall joinery
+      '/images/australia-joinery-wardrobe.jpg',
       // Custom kitchen cabinetry — residential joinery
       'https://images.unsplash.com/photo-1556909172-54557c7e4fb7?auto=format&fit=crop&q=80&w=1000',
       // Timber wall panelling interior
