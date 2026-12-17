@@ -102,8 +102,8 @@ export const countries: Country[] = [
     name: 'UAE',
     expertise: 'Joinery and Furniture',
     description: 'High-end furniture and joinery solutions for the dynamic luxury market in the Middle East.',
-    // Hero: Luxury hotel room with bespoke joinery and furniture
-    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=1000',
+    // Hero: UAE Joinery Projects showcase
+    image: '/images/uae-joinery-cover.jpg',
     gallery: [
       // Commercial double hollow metal fire exit doors with panic bars
       '/images/uae-fire-doors.jpg',

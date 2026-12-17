@@ -5,6 +5,36 @@ import { Link } from 'react-router-dom';
 import CountryMap from '../CountryMap';
 import { countries } from '../../constants/countries';
 
+interface CardVisualConfig {
+  frameClass: string;
+  imgClass: string;
+  badgeClass: string;
+}
+
+const DEFAULT_VISUAL_CONFIG: CardVisualConfig = {
+  frameClass: 'aspect-[4/3]',
+  imgClass: 'object-cover grayscale-[30%] group-hover/visual:grayscale-0',
+  badgeClass: 'bottom-6 left-6 px-5 py-3 gap-3',
+};
+
+const CARD_VISUAL_CONFIG: Record<string, CardVisualConfig> = {
+  usa: {
+    frameClass: 'aspect-video bg-white',
+    imgClass: 'object-cover',
+    badgeClass: 'top-4 right-4 px-4 py-2.5 gap-2.5',
+  },
+  australia: {
+    frameClass: 'aspect-[3/2] bg-white',
+    imgClass: 'object-contain',
+    badgeClass: 'bottom-3 left-3 px-3.5 py-2 gap-2',
+  },
+  uae: {
+    frameClass: 'aspect-[3/2] bg-white',
+    imgClass: 'object-contain',
+    badgeClass: 'top-3 right-3 px-3.5 py-2 gap-2',
+  },
+};
+
 export const GlobalPresence: React.FC = () => {
   const [activeTab, setActiveTab] = useState(countries[0].id);
 
@@ -50,7 +80,10 @@ export const GlobalPresence: React.FC = () => {
           {/* Content Display */}
           <div className="lg:col-span-9 min-h-[500px]">
             <AnimatePresence mode="wait">
-              {countries.map((country) => country.id === activeTab && (
+              {countries.map((country) => {
+                if (country.id !== activeTab) return null;
+                const visual = CARD_VISUAL_CONFIG[country.id] ?? DEFAULT_VISUAL_CONFIG;
+                return (
                 <motion.div
                   key={country.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -126,35 +159,17 @@ export const GlobalPresence: React.FC = () => {
                       
                       <motion.div 
                         whileHover={{ scale: 1.02 }}
-                        className={`relative z-10 rounded-[2rem] overflow-hidden border border-white/20 shadow-2xl ${
-                          country.id === 'usa'
-                            ? 'aspect-video bg-white'
-                            : country.id === 'australia'
-                              ? 'aspect-[3/2] bg-white'
-                              : 'aspect-[4/3]'
-                        }`}
+                        className={`relative z-10 rounded-[2rem] overflow-hidden border border-white/20 shadow-2xl ${visual.frameClass}`}
                       >
                         <img 
                           src={country.image} 
                           alt={`${country.name} - ${country.expertise}`}
-                          className={`w-full h-full transition-all duration-700 ${
-                            country.id === 'australia'
-                              ? 'object-contain'
-                              : country.id === 'usa'
-                                ? 'object-cover'
-                                : 'object-cover grayscale-[30%] group-hover/visual:grayscale-0'
-                          }`}
+                          className={`w-full h-full transition-all duration-700 ${visual.imgClass}`}
                         />
                         
                         {/* Overlay Badge */}
                         <div
-                          className={`absolute glass rounded-2xl border-white/40 shadow-lg flex items-center ${
-                            country.id === 'usa'
-                              ? 'top-4 right-4 px-4 py-2.5 gap-2.5'
-                              : country.id === 'australia'
-                                ? 'bottom-3 left-3 px-3.5 py-2 gap-2'
-                                : 'bottom-6 left-6 px-5 py-3 gap-3'
-                          }`}
+                          className={`absolute glass rounded-2xl border-white/40 shadow-lg flex items-center ${visual.badgeClass}`}
                         >
                           <div className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" />
                           <span className="text-xs sm:text-sm font-extrabold text-secondary uppercase tracking-widest">{country.name} Standards</span>
@@ -163,7 +178,8 @@ export const GlobalPresence: React.FC = () => {
                     </div>
                   </div>
                 </motion.div>
-              ))}
+                );
+              })}
             </AnimatePresence>
           </div>
         </div>
