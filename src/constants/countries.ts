@@ -183,12 +183,12 @@ export const countries: Country[] = [
     // Hero: UK Doors & Architectural Ironmongery showcase
     image: '/images/uk-doors-ironmongery.jpg',
     gallery: [
-      // Pre-assembled timber fire-rated door sets
-      '/images/usa-commercial-doors.jpg',
-      // Architectural lever handle & closer ironmongery
-      '/images/usa-door-hardware.jpg',
-      // Commercial entrance & door assembly
-      'https://images.unsplash.com/photo-1509660933844-6910e12765a0?auto=format&fit=crop&q=80&w=1000'
+      // Pre-assembled timber door set with vision lite & overhead closer
+      '/images/uk-door-set.jpg',
+      // Brushed stainless steel architectural lever handle
+      '/images/uk-lever-handle.jpg',
+      // Architectural ironmongery hardware suite: hinge, exit bar, closer, mortice lock, pull handle
+      '/images/uk-ironmongery-kit.jpg'
     ],
     detailedSpecs: [
       {
