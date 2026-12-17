@@ -338,7 +338,7 @@ const ReliableDataGraph: React.FC = () => {
       </div>
 
       {/* Bottom Interactive Readout */}
-      <div className="border-t border-secondary/10 pt-2.5 mt-2 flex items-center justify-between gap-2 text-[11px] font-mono relative z-10">
+      <div className="border-t border-secondary/10 pt-2.5 mt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 text-[11px] font-mono relative z-10">
         <span className="text-foreground/70 truncate">
           <strong className="text-secondary">{activeStage.label}:</strong> {activeStage.detail}
         </span>
@@ -352,24 +352,24 @@ const ReliableDataGraph: React.FC = () => {
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <section id="about" className="py-16 md:py-24 relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="space-y-8"
+            className="space-y-6 sm:space-y-8"
           >
-            <div className="space-y-4">
-              <span className="text-xs font-mono uppercase tracking-[0.5em] text-primary font-bold">Behind Vertex360</span>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-secondary">
+            <div className="space-y-3 sm:space-y-4">
+              <span className="text-xs font-mono uppercase tracking-[0.35em] sm:tracking-[0.5em] text-primary font-bold block">Behind Vertex360</span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-secondary">
                 Expertise in Every <br />
                 <span className="text-primary">Measurement.</span>
               </h2>
             </div>
             
-            <div className="space-y-6 text-lg text-foreground/80 leading-relaxed max-w-xl">
+            <div className="space-y-4 sm:space-y-6 text-base sm:text-lg text-foreground/80 leading-relaxed max-w-xl">
               <p>
                 We are a team of experienced estimators specializing in construction and joinery projects. 
                 With a strong focus on accuracy, efficiency, and clear communication, we help contractors 
@@ -382,14 +382,14 @@ export const About: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-8 pt-8 border-t border-secondary/10">
+            <div className="grid grid-cols-2 gap-6 sm:gap-8 pt-6 sm:pt-8 border-t border-secondary/10">
               <div>
-                <p className="text-3xl font-bold text-secondary">100%</p>
-                <p className="text-sm font-medium opacity-60 uppercase tracking-widest">Accuracy Focus</p>
+                <p className="text-2xl sm:text-3xl font-bold text-secondary">100%</p>
+                <p className="text-xs sm:text-sm font-medium opacity-60 uppercase tracking-widest">Accuracy Focus</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-secondary">24/7</p>
-                <p className="text-sm font-medium opacity-60 uppercase tracking-widest">Tender Support</p>
+                <p className="text-2xl sm:text-3xl font-bold text-secondary">24/7</p>
+                <p className="text-xs sm:text-sm font-medium opacity-60 uppercase tracking-widest">Tender Support</p>
               </div>
             </div>
           </motion.div>
@@ -401,14 +401,14 @@ export const About: React.FC = () => {
             className="relative"
           >
             {/* Visual representation - Reliable Data interactive graph */}
-            <div className="min-h-[460px] lg:aspect-square glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative">
-               <div className="absolute top-0 right-0 p-6 sm:p-8">
-                  <div className="text-[72px] sm:text-[80px] font-bold text-primary/5 select-none font-mono leading-none">01</div>
+            <div className="min-h-[420px] sm:min-h-[460px] lg:aspect-square glass rounded-3xl p-5 sm:p-8 flex flex-col justify-between overflow-hidden relative">
+               <div className="absolute top-0 right-0 p-5 sm:p-8">
+                  <div className="text-[64px] sm:text-[80px] font-bold text-primary/5 select-none font-mono leading-none">01</div>
                </div>
                
                <div className="space-y-3 relative z-10">
-                 <div className="w-12 h-1 bg-primary mb-5" />
-                 <h3 className="text-3xl font-bold text-secondary">Reliable Data</h3>
+                 <div className="w-12 h-1 bg-primary mb-4 sm:mb-5" />
+                 <h3 className="text-2xl sm:text-3xl font-bold text-secondary">Reliable Data</h3>
                  <p className="text-foreground/60 text-sm sm:text-base">
                    Every project starts with a clean slate and a technical grid. 
                    We analyze specifications to build a foundation for success.

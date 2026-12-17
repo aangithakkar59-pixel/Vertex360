@@ -6,31 +6,31 @@ import { Button } from '@/components/ui/button';
 
 export const Hero: React.FC = () => {
   return (
-    <section id="home" className="relative h-screen flex items-center pt-20 overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="home" className="relative min-h-screen flex items-center pt-28 pb-24 sm:pt-24 sm:pb-20 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-6">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-primary mb-4 sm:mb-6">
               Accurate • Efficient • Tender-ready
             </p>
             
-            <h1 className="text-7xl md:text-8xl font-extrabold tracking-tighter text-secondary leading-[1] mb-8">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-secondary leading-[1.04] sm:leading-[1] mb-6 sm:mb-8">
               Building the Future <br />
               <span className="text-gradient">with Precision.</span>
             </h1>
             
-            <p className="text-xl md:text-2xl font-medium text-slate/80 mb-10 leading-relaxed max-w-xl">
+            <p className="text-base sm:text-xl md:text-2xl font-medium text-slate/80 mb-8 sm:mb-10 leading-relaxed max-w-xl">
               Expert construction and joinery estimation services. Helping contractors streamline tendering and secure high-value contracts with data-driven reliability.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <Button 
                 size="lg" 
-                className="rounded-lg primary-gradient hover:opacity-90 text-white px-10 h-16 text-lg font-bold glow-primary border-none"
+                className="w-full sm:w-auto rounded-lg primary-gradient hover:opacity-90 text-white px-6 sm:px-10 h-14 sm:h-16 text-base sm:text-lg font-bold glow-primary border-none"
                 onClick={() => {
                   const el = document.getElementById('services');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -38,8 +38,8 @@ export const Hero: React.FC = () => {
               >
                 Explore Services
               </Button>
-              <Link to="/free-samples">
-                <Button size="lg" variant="outline" className="rounded-lg border-slate/20 hover:bg-slate/5 px-10 h-16 text-lg font-bold group">
+              <Link to="/free-samples" className="w-full sm:w-auto block">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto rounded-lg border-slate/20 hover:bg-slate/5 px-6 sm:px-10 h-14 sm:h-16 text-base sm:text-lg font-bold group">
                   Free Samples <Gift className="ml-2 w-5 h-5 text-accent animate-bounce" />
                   <span className="ml-3 px-2 py-0.5 bg-accent text-[10px] text-secondary rounded-full uppercase">3 FREE</span>
                 </Button>
@@ -71,7 +71,7 @@ export const Hero: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
       >
         <span className="text-[10px] uppercase tracking-widest text-foreground font-bold opacity-40">Scroll Down</span>
         <motion.div 

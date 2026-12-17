@@ -35,39 +35,39 @@ const CountryDetail: React.FC = () => {
 
       <Navbar />
 
-      <main className="pt-32 pb-24">
-        <div className="container mx-auto px-6">
+      <main className="pt-24 sm:pt-32 pb-16 sm:pb-24">
+        <div className="container mx-auto px-4 sm:px-6">
           {/* Header */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-16"
+            className="mb-10 sm:mb-16"
           >
             <button 
               onClick={() => navigate(-1)}
-              className="group flex items-center space-x-2 text-slate/60 hover:text-primary transition-colors mb-8"
+              className="group flex items-center space-x-2 text-slate/60 hover:text-primary transition-colors mb-6 sm:mb-8"
             >
               <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
               <span className="font-bold uppercase tracking-widest text-xs">Back to Global Network</span>
             </button>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-6 font-mono text-[10px] uppercase tracking-widest text-primary font-bold">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4 sm:mb-6 font-mono text-[10px] uppercase tracking-widest text-primary font-bold">
                   Regional Specialization Hub
                 </div>
-                <h1 className="text-5xl lg:text-7xl font-extrabold text-secondary tracking-tighter mb-6 leading-tight">
+                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-secondary tracking-tighter mb-4 sm:mb-6 leading-tight">
                   {country.name}<br />
                   <span className="text-primary">Operations</span>
                 </h1>
-                <p className="text-xl text-slate/70 font-medium leading-relaxed max-w-xl">
+                <p className="text-base sm:text-xl text-slate/70 font-medium leading-relaxed max-w-xl">
                   {country.description}
                 </p>
               </div>
               
               <div className="relative group">
                 <div className="absolute -inset-4 bg-primary/10 blur-xl rounded-[3rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                <div className="relative z-10 rounded-[2.5rem] overflow-hidden border border-white bg-white/40 backdrop-blur-md shadow-2xl overflow-hidden aspect-video">
+                <div className="relative z-10 rounded-3xl sm:rounded-[2.5rem] overflow-hidden border border-white bg-white/40 backdrop-blur-md shadow-2xl aspect-video">
                    <CountryMap countryId={country.id} className="h-full" />
                 </div>
               </div>
@@ -80,24 +80,24 @@ const CountryDetail: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="mb-24 grid grid-cols-1 md:grid-cols-2 gap-8"
+              className="mb-16 sm:mb-24 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
             >
-              <div className="relative group overflow-hidden bg-secondary rounded-[3rem] p-10 border border-white/10 shadow-2xl">
+              <div className="relative group overflow-hidden bg-secondary rounded-3xl sm:rounded-[3rem] p-6 sm:p-10 border border-white/10 shadow-2xl">
                 <div className="absolute -right-10 -top-10 w-64 h-64 bg-primary/20 blur-[100px] rounded-full" />
                 <div className="relative z-10 flex flex-col justify-center h-full">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center">
-                      <Database className="w-6 h-6 text-primary" />
+                  <div className="flex items-center gap-4 mb-4 sm:mb-6">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+                      <Database className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                     </div>
-                    <span className="text-xs font-mono text-accent uppercase tracking-[0.3em] font-bold">Execution Milestone</span>
+                    <span className="text-[11px] sm:text-xs font-mono text-accent uppercase tracking-[0.25em] sm:tracking-[0.3em] font-bold">Execution Milestone</span>
                   </div>
-                  <h2 className="text-7xl lg:text-8xl font-black text-white tracking-tighter mb-2">
+                  <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black text-white tracking-tighter mb-2">
                     {country.projectCount}
                   </h2>
-                  <p className="text-xl text-white/50 font-bold uppercase tracking-widest">
+                  <p className="text-base sm:text-xl text-white/50 font-bold uppercase tracking-widest">
                     High-Value Projects Completed
                   </p>
-                  <div className="mt-8 pt-8 border-t border-white/5">
+                  <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-white/5">
                     <p className="text-sm text-white/40 leading-relaxed max-w-sm italic">
                       Specialized focus on Division 8 and Division 10 sectors across major North American metropolitan hubs.
                     </p>
@@ -105,22 +105,22 @@ const CountryDetail: React.FC = () => {
                 </div>
               </div>
 
-              <div className="relative group overflow-hidden glass rounded-[3rem] p-10 border-white/80 shadow-2xl">
+              <div className="relative group overflow-hidden glass rounded-3xl sm:rounded-[3rem] p-6 sm:p-10 border-white/80 shadow-2xl">
                 <div className="absolute -left-10 -bottom-10 w-64 h-64 bg-accent/20 blur-[100px] rounded-full" />
                 <div className="relative z-10 flex flex-col justify-center h-full">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                      <ShieldCheck className="w-6 h-6 text-accent" />
+                  <div className="flex items-center gap-4 mb-4 sm:mb-6">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center">
+                      <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
                     </div>
-                    <span className="text-xs font-mono text-primary uppercase tracking-[0.3em] font-bold">Market Leadership</span>
+                    <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-[0.25em] sm:tracking-[0.3em] font-bold">Market Leadership</span>
                   </div>
-                  <h2 className="text-7xl lg:text-8xl font-black text-secondary tracking-tighter mb-2">
+                  <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black text-secondary tracking-tighter mb-2">
                     {country.bidAmount}
                   </h2>
-                  <p className="text-xl text-secondary/40 font-bold uppercase tracking-widest">
+                  <p className="text-base sm:text-xl text-secondary/40 font-bold uppercase tracking-widest">
                     Cumulative Bid Volume
                   </p>
-                  <div className="mt-8 pt-8 border-t border-secondary/5">
+                  <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-secondary/5">
                     <p className="text-sm text-secondary/60 leading-relaxed max-w-sm italic">
                       Delivering precision-driven architectural takeoffs that empower multi-million dollar bidding strategies.
                     </p>
@@ -131,14 +131,14 @@ const CountryDetail: React.FC = () => {
           )}
 
           {/* Technical Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-16 sm:mb-24">
             {country.detailedSpecs.map((spec, idx) => (
               <motion.div
                 key={spec.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * idx }}
-                className="glass p-8 rounded-3xl border-white/80 shadow-xl lg:col-span-1"
+                className="glass p-6 sm:p-8 rounded-3xl border-white/80 shadow-xl lg:col-span-1"
               >
                 <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
                   <Database className="w-6 h-6 text-primary" />
@@ -160,7 +160,7 @@ const CountryDetail: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="bg-secondary p-8 rounded-3xl border border-white/10 shadow-2xl lg:col-span-1 text-white relative overflow-hidden"
+              className="bg-secondary p-6 sm:p-8 rounded-3xl border border-white/10 shadow-2xl lg:col-span-1 text-white relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 p-4 opacity-10">
                 <ShieldCheck className="w-32 h-32" />
@@ -192,12 +192,12 @@ const CountryDetail: React.FC = () => {
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="space-y-12"
+            className="space-y-8 sm:space-y-12"
           >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.3em] text-primary mb-2">Visual Insight</p>
-                <h4 className="text-4xl lg:text-5xl font-extrabold tracking-tighter text-secondary">
+                <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-primary mb-2">Visual Insight</p>
+                <h4 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tighter text-secondary">
                   {country.expertise}
                 </h4>
               </div>
@@ -209,12 +209,12 @@ const CountryDetail: React.FC = () => {
             </div>
 
             {country.gallery ? (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                 {country.gallery.slice(0, 3).map((img, i) => (
                   <motion.div 
                     key={i}
                     whileHover={{ y: -10 }}
-                    className={`relative rounded-[2.5rem] overflow-hidden aspect-[4/3] shadow-xl group ${
+                    className={`relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden aspect-[4/3] shadow-xl group ${
                       img === '/images/canada-steel-frame-diagram.png' ? 'bg-white p-2' : ''
                     }`}
                   >

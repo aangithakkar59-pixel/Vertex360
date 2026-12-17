@@ -69,9 +69,9 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-secondary py-12 border-t border-white/5 relative overflow-hidden">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-10 text-center md:text-left">
+    <footer className="bg-secondary py-10 sm:py-12 border-t border-white/5 relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 sm:gap-10 text-center md:text-left">
           <div className="space-y-4">
             <div className="flex items-center space-x-3 group justify-center md:justify-start cursor-pointer" onClick={handleLogoClick}>
               <div className="w-8 h-8 primary-gradient rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300 shadow-lg grayscale group-hover:grayscale-0">

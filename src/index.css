@@ -23,6 +23,7 @@
   * {
     @apply border-border outline-none;
   }
+  html,
   body {
     @apply bg-background text-foreground scroll-smooth overflow-x-hidden font-sans;
   }
@@ -49,6 +50,13 @@
   }
   .accent-gradient {
     @apply bg-gradient-to-br from-[#F99D1C] to-[#F37021];
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 

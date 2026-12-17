@@ -110,24 +110,24 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-secondary text-white relative overflow-hidden">
+    <section id="contact" className="py-16 md:py-24 bg-secondary text-white relative overflow-hidden">
       {/* Background patterns */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[150px] rounded-full" />
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-accent/5 blur-[120px] rounded-full" />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
             <div className="max-w-md">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 sm:mb-6">
                 Let's Build Your <br />
                 <span className="text-primary">Next Project together.</span>
               </h2>
-              <p className="text-gray-400 text-lg mb-12">
+              <p className="text-gray-400 text-base sm:text-lg mb-8 md:mb-12">
                 Have a project in mind? Reach out to us for a precise estimation 
                 and see how we can streamline your tendering process.
               </p>
@@ -136,14 +136,14 @@ export const Contact: React.FC = () => {
                 <a
                   href={MAILTO_URL}
                   onClick={handleEmailClick}
-                  className="inline-flex items-center space-x-4 p-3 -m-3 rounded-2xl hover:bg-white/5 transition-colors group"
+                  className="inline-flex items-center space-x-3 sm:space-x-4 p-3 -m-3 rounded-2xl hover:bg-white/5 transition-colors group max-w-full"
                 >
-                  <div className="w-12 h-12 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <Mail className="w-6 h-6 text-primary" />
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-mono uppercase tracking-widest text-gray-500">Email Us</p>
-                    <span className="text-xl font-bold text-white group-hover:text-primary transition-colors block">
+                    <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-gray-500">Email Us</p>
+                    <span className="text-lg sm:text-xl font-bold text-white group-hover:text-primary transition-colors block break-all">
                       info@vertex360.in
                     </span>
                   </div>
@@ -158,7 +158,7 @@ export const Contact: React.FC = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="glass-dark p-8 md:p-12 rounded-[2.5rem] border-white/5"
+            className="glass-dark p-5 sm:p-8 md:p-12 rounded-3xl md:rounded-[2.5rem] border-white/5"
           >
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

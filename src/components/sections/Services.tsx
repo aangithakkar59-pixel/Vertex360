@@ -32,26 +32,26 @@ const services = [
 
 export const Services: React.FC = () => {
   return (
-    <section id="services" className="py-24 bg-white/30">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+    <section id="services" className="py-16 md:py-24 bg-white/30">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16 gap-4 md:gap-6">
           <div className="max-w-2xl">
             <motion.h2 
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-extrabold tracking-tight text-secondary mb-4"
+              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-secondary mb-3 md:mb-4"
             >
               Expert <span className="text-primary">Estimations</span>
             </motion.h2>
-            <p className="text-lg text-slate/70">
+            <p className="text-base sm:text-lg text-slate/70">
               Professional-grade precision for modern architectural and construction systems.
             </p>
           </div>
           <div className="h-[1px] flex-grow bg-secondary/10 hidden md:block mb-6 mx-8" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {services.map((service, index) => (
             <motion.div
               key={index}
@@ -65,7 +65,7 @@ export const Services: React.FC = () => {
               <Card className="h-full glass border border-white/80 border-l-[6px] border-l-primary hover:border-accent transition-all duration-500 rounded-2xl overflow-hidden relative shadow-sm">
                 {/* Background Image Overlay */}
                 <div 
-                  className="absolute inset-0 z-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-cover bg-center"
+                  className="absolute inset-0 z-0 opacity-[0.06] md:opacity-0 md:group-hover:opacity-10 transition-opacity duration-500 bg-cover bg-center"
                   style={{ backgroundImage: `url(${service.image})` }}
                 />
                 

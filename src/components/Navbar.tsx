@@ -29,6 +29,7 @@ export const Navbar: React.FC = () => {
   ];
 
   const handleLogoClick = () => {
+    setIsMobileMenuOpen(false);
     if (isHomePage) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
@@ -36,20 +37,46 @@ export const Navbar: React.FC = () => {
     }
   };
 
+  const handleMobileNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+    href: string
+  ) => {
+    setIsMobileMenuOpen(false);
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      const targetId = href.slice(1);
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    if (href === '/#contact' || href.startsWith('/')) {
+      e.preventDefault();
+      navigate(href);
+      if (href === '/') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'py-3 glass' : 'py-6 bg-transparent'
+        isScrolled ? 'py-3 glass' : 'py-4 md:py-6 bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-6 flex items-center justify-between">
-        <div className="flex items-center space-x-3 group cursor-pointer" onClick={handleLogoClick}>
+      <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
+        <div className="flex items-center space-x-2.5 sm:space-x-3 group cursor-pointer" onClick={handleLogoClick}>
           <div className="relative">
-            <div className="w-10 h-10 primary-gradient rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300 shadow-lg">
-              <Triangle className="w-6 h-6 text-white fill-white/20" />
+            <div className="w-9 h-9 sm:w-10 sm:h-10 primary-gradient rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300 shadow-lg">
+              <Triangle className="w-5 h-5 sm:w-6 sm:h-6 text-white fill-white/20" />
             </div>
           </div>
-          <span className={`text-2xl font-extrabold tracking-tighter ${isScrolled || !isHomePage ? 'text-secondary' : 'text-secondary'}`}>
+          <span className={`text-xl sm:text-2xl font-extrabold tracking-tighter ${isScrolled || !isHomePage ? 'text-secondary' : 'text-secondary'}`}>
             VERTEX<span className="text-accent">360</span>
           </span>
         </div>
@@ -82,7 +109,9 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-secondary p-2"
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          className="md:hidden text-secondary p-2 rounded-lg hover:bg-secondary/5 transition-colors"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X /> : <Menu />}
@@ -96,20 +125,26 @@ export const Navbar: React.FC = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass border-t border-white/20 overflow-hidden"
+            className="md:hidden bg-white/95 backdrop-blur-lg border-t border-secondary/10 shadow-lg overflow-hidden"
           >
-            <div className="container mx-auto px-6 py-8 flex flex-col space-y-6">
+            <div className="container mx-auto px-4 sm:px-6 py-6 flex flex-col space-y-4">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-lg font-medium text-foreground border-b border-secondary/5 pb-2"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-base font-bold uppercase tracking-widest text-secondary hover:text-primary border-b border-secondary/10 pb-3 transition-colors"
+                  onClick={(e) => handleMobileNavClick(e, link.href)}
                 >
                   {link.name}
                 </a>
               ))}
-              <Button className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl py-6">
+              <Button
+                type="button"
+                onClick={(e) =>
+                  handleMobileNavClick(e, isHomePage ? '#contact' : '/#contact')
+                }
+                className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl py-5 font-bold mt-2"
+              >
                 Contact Us
               </Button>
             </div>
