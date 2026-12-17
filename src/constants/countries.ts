@@ -29,8 +29,8 @@ export const countries: Country[] = [
       '/images/usa-wood-door.jpg',
       // Metal, timber & painted architectural door frames
       '/images/usa-door-frames.jpg',
-      // Commercial door hardware: Grade 1 lever, hinges, and overhead closer
-      '/images/usa-door-hardware.jpg'
+      // Brushed stainless architectural hardware: lever, hinge, closer, lockset, flush pull
+      '/images/usa-hardware-kit.jpg'
     ],
     detailedSpecs: [
       {
