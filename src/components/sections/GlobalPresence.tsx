@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Globe, Layout, ArrowRight } from 'lucide-react';
+import { Layout, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CountryMap from '../CountryMap';
 import { countries } from '../../constants/countries';
@@ -33,6 +33,116 @@ const CARD_VISUAL_CONFIG: Record<string, CardVisualConfig> = {
     imgClass: 'object-contain',
     badgeClass: 'top-3 right-3 px-3.5 py-2 gap-2',
   },
+};
+
+const CountryFlag: React.FC<{ countryId: string; className?: string }> = ({
+  countryId,
+  className = '',
+}) => {
+  switch (countryId) {
+    case 'usa':
+      return (
+        <svg viewBox="0 0 28 20" className={className} aria-hidden="true">
+          <rect width="28" height="20" fill="#FFFFFF" />
+          {[0, 2, 4, 6, 8, 10, 12].map((i) => (
+            <rect
+              key={i}
+              y={(i * 20) / 13}
+              width="28"
+              height={20 / 13}
+              fill="#B22234"
+            />
+          ))}
+          <rect width="12.5" height={(7 * 20) / 13} fill="#3C3B6E" />
+          {[2, 5, 8, 11].map((cx) =>
+            [2, 5.2, 8.4].map((cy) => (
+              <circle
+                key={`${cx}-${cy}`}
+                cx={cx}
+                cy={cy}
+                r="0.55"
+                fill="#FFFFFF"
+              />
+            ))
+          )}
+          {[3.5, 6.5, 9.5].map((cx) =>
+            [3.6, 6.8].map((cy) => (
+              <circle
+                key={`mid-${cx}-${cy}`}
+                cx={cx}
+                cy={cy}
+                r="0.55"
+                fill="#FFFFFF"
+              />
+            ))
+          )}
+        </svg>
+      );
+    case 'australia':
+      return (
+        <svg viewBox="0 0 28 20" className={className} aria-hidden="true">
+          <defs>
+            <clipPath id="au-uj-clip">
+              <rect width="14" height="10" />
+            </clipPath>
+          </defs>
+          <rect width="28" height="20" fill="#012169" />
+          <g clipPath="url(#au-uj-clip)">
+            <path d="M0,0 L14,10 M14,0 L0,10" stroke="#FFFFFF" strokeWidth="2.2" />
+            <path d="M0,0 L14,10 M14,0 L0,10" stroke="#C8102E" strokeWidth="1.1" />
+            <path d="M7,0 V10 M0,5 H14" stroke="#FFFFFF" strokeWidth="3.2" />
+            <path d="M7,0 V10 M0,5 H14" stroke="#C8102E" strokeWidth="1.8" />
+          </g>
+          {/* Commonwealth Star & Southern Cross */}
+          <circle cx="7" cy="15" r="1.7" fill="#FFFFFF" />
+          <circle cx="21" cy="4.2" r="0.95" fill="#FFFFFF" />
+          <circle cx="17.8" cy="8.8" r="0.95" fill="#FFFFFF" />
+          <circle cx="24.2" cy="7.8" r="0.95" fill="#FFFFFF" />
+          <circle cx="21" cy="15.2" r="0.95" fill="#FFFFFF" />
+          <circle cx="22.6" cy="11.2" r="0.65" fill="#FFFFFF" />
+        </svg>
+      );
+    case 'uae':
+      return (
+        <svg viewBox="0 0 28 20" className={className} aria-hidden="true">
+          <rect x="7" y="0" width="21" height="6.67" fill="#00732F" />
+          <rect x="7" y="6.67" width="21" height="6.67" fill="#FFFFFF" />
+          <rect x="7" y="13.33" width="21" height="6.67" fill="#000000" />
+          <rect x="0" y="0" width="7" height="20" fill="#CE1126" />
+        </svg>
+      );
+    case 'canada':
+      return (
+        <svg viewBox="0 0 28 20" className={className} aria-hidden="true">
+          <rect width="28" height="20" fill="#FFFFFF" />
+          <rect x="0" width="7" height="20" fill="#D80621" />
+          <rect x="21" width="7" height="20" fill="#D80621" />
+          <path
+            d="M14 3.4 L15.1 6.3 L17.3 5.5 L16.3 8.8 L18.6 8.2 L18.1 9.6 L19.6 10.6 L16.8 12.2 L17.2 13.5 L14.4 13.1 L14.4 16.5 L13.6 16.5 L13.6 13.1 L10.8 13.5 L11.2 12.2 L8.4 10.6 L9.9 9.6 L9.4 8.2 L11.7 8.8 L10.7 5.5 L12.9 6.3 Z"
+            fill="#D80621"
+          />
+        </svg>
+      );
+    case 'uk':
+      return (
+        <svg viewBox="0 0 28 20" className={className} aria-hidden="true">
+          <defs>
+            <clipPath id="uk-flag-clip">
+              <rect width="28" height="20" />
+            </clipPath>
+          </defs>
+          <g clipPath="url(#uk-flag-clip)">
+            <rect width="28" height="20" fill="#012169" />
+            <path d="M0,0 L28,20 M28,0 L0,20" stroke="#FFFFFF" strokeWidth="4.2" />
+            <path d="M0,0 L28,20 M28,0 L0,20" stroke="#C8102E" strokeWidth="2.1" />
+            <path d="M14,0 V20 M0,10 H28" stroke="#FFFFFF" strokeWidth="6" />
+            <path d="M14,0 V20 M0,10 H28" stroke="#C8102E" strokeWidth="3.6" />
+          </g>
+        </svg>
+      );
+    default:
+      return null;
+  }
 };
 
 export const GlobalPresence: React.FC = () => {
@@ -72,7 +182,13 @@ export const GlobalPresence: React.FC = () => {
                     <span className="text-[10px] uppercase tracking-widest text-primary font-bold">Acting Hub</span>
                   )}
                 </div>
-                <Globe className={`w-5 h-5 transition-transform ${activeTab === country.id ? 'text-primary rotate-12' : 'opacity-20 group-hover:opacity-40'}`} />
+                <div className={`shrink-0 w-8 h-[22px] rounded-[4px] overflow-hidden ring-1 ring-black/10 shadow-sm transition-all duration-300 ${
+                  activeTab === country.id
+                    ? 'scale-105 opacity-100'
+                    : 'opacity-80 group-hover:opacity-100'
+                }`}>
+                  <CountryFlag countryId={country.id} className="w-full h-full block" />
+                </div>
               </button>
             ))}
           </div>
