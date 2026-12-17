@@ -10,7 +10,7 @@ const services = [
     icon: Layers,
     color: "bg-blue-600/10",
     textColor: "text-blue-600",
-    image: "https://images.unsplash.com/photo-1503387762-592dea58ef23?auto=format&fit=crop&q=80&w=800"
+    image: "/images/service-quantity-takeoff.jpg"
   },
   {
     title: "2. Cost Estimation",
